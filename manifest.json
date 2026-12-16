@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Sable",
+  "version": "0.1.0",
+  "description": "Vertical tabs, spaces, and a quiet new tab. Zen's layout, on Chrome.",
+  "minimum_chrome_version": "116",
+  "permissions": ["tabs", "tabGroups", "storage", "sidePanel", "sessions", "favicon", "topSites"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Sable"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "commands": {
+    "open-sable": {
+      "suggested_key": {
+        "default": "Alt+S",
+        "mac": "MacCtrl+S"
+      },
+      "description": "Open the Sable sidebar"
+    }
+  }
+}
