@@ -1,0 +1,389 @@
+:root {
+  color-scheme: dark;
+  --page: #171a21;
+  --side: #141820;
+  --fg: #e8e6e1;
+  --muted: #b1aca3;
+  --faint: #8a847b;
+  --line: color-mix(in oklab, #e8e6e1 14%, transparent);
+  --steel: #c5ccd6;
+  --danger: #d18076;
+  --wash: color-mix(in oklab, #e8e6e1 8%, transparent);
+  --strong: color-mix(in oklab, #e8e6e1 16%, transparent);
+  --font: "Avenir Next", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root[data-theme="dawn"] {
+  color-scheme: light;
+  --page: #f4f1ea;
+  --side: #f7f4ee;
+  --fg: #1c1b19;
+  --muted: #5e584f;
+  --faint: #8a847a;
+  --line: color-mix(in oklab, #1c1b19 12%, transparent);
+  --steel: #3d4a59;
+  --danger: #a33b32;
+  --wash: color-mix(in oklab, #1c1b19 6%, transparent);
+  --strong: color-mix(in oklab, #1c1b19 12%, transparent);
+}
+
+:root[data-theme="graphite"] {
+  color-scheme: dark;
+  --page: #101216;
+  --side: #0c0e12;
+  --fg: #e6e8ec;
+  --muted: #a9b0ba;
+  --faint: #7d8692;
+  --line: color-mix(in oklab, #e6e8ec 12%, transparent);
+  --steel: #d5dbe3;
+  --danger: #e08b82;
+  --wash: color-mix(in oklab, #e6e8ec 8%, transparent);
+  --strong: color-mix(in oklab, #e6e8ec 14%, transparent);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--page);
+  color: var(--fg);
+  font: 14px/1.4 var(--font);
+  overflow: hidden;
+  user-select: none;
+}
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: transparent; }
+input { user-select: text; }
+
+button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--steel);
+  outline-offset: 2px;
+}
+
+.app { display: flex; height: 100%; }
+
+.side {
+  width: 248px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  background: var(--side);
+  border-right: 1px solid var(--line);
+  min-width: 0;
+  transition: width 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app.compact:not(.force) .side { width: 58px; }
+.app.compact .side:hover,
+.app.compact .side:focus-within,
+.app.compact.force .side { width: 248px; }
+
+.nav, .addr, .space-label, .pinned, .add, .foot { padding-left: 8px; padding-right: 8px; }
+
+.nav { display: flex; gap: 2px; padding-top: 8px; }
+
+.nav button, .wins button, .foot button, .add, .pin, .tab button.title {
+  color: var(--muted);
+}
+
+.nav button, .wins button {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+
+.nav button:hover, .wins button:hover, .foot button:hover, .add:hover, .pin:hover, .tab:hover {
+  background: var(--wash);
+  color: var(--fg);
+}
+
+.nav button:disabled { opacity: 0.35; }
+
+.addr { padding-top: 8px; }
+
+.addr input, .newtab input {
+  width: 100%;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--wash);
+  padding: 0 12px;
+  outline: none;
+}
+
+.addr input:focus, .newtab input:focus { box-shadow: 0 0 0 2px color-mix(in oklab, var(--steel) 65%, transparent); }
+
+.space-label {
+  padding-top: 12px;
+  padding-bottom: 4px;
+  color: var(--faint);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pinned {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding-bottom: 6px;
+}
+
+.pin {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: var(--wash);
+  display: grid;
+  place-items: center;
+}
+
+.pin[aria-current="true"], .tab[aria-current="true"] { background: var(--strong); }
+
+.add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  margin: 0 8px;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.tabs {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  padding: 4px 6px 8px;
+}
+
+.tabs::-webkit-scrollbar { width: 10px; }
+.tabs::-webkit-scrollbar-thumb { background: var(--line); border-radius: 99px; }
+
+.tab {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  border-radius: 8px;
+  gap: 2px;
+}
+
+.tab button.title {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  padding: 0 6px;
+}
+
+.tab .label, .add .tab-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tab .x {
+  width: 22px;
+  height: 22px;
+  margin-right: 4px;
+  border-radius: 6px;
+  color: var(--muted);
+  opacity: 0;
+}
+
+.tab:hover .x, .tab[aria-current="true"] .x, .tab:focus-within .x { opacity: 1; }
+
+.mark, .letter {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  flex: none;
+}
+
+.letter {
+  display: grid;
+  place-items: center;
+  background: var(--strong);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.downloads {
+  padding: 0 10px 6px;
+  color: var(--faint);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.downloads button { color: inherit; text-decoration: underline; }
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.spaces { display: flex; flex: 1; min-width: 0; overflow: auto; }
+
+.spaces button, #add-space {
+  width: 28px;
+  height: 32px;
+  flex: none;
+  border-radius: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  display: inline-block;
+  background: var(--faint);
+}
+
+.dot.mist { background: #b7c0cc; }
+.dot.tide { background: #7d97a6; }
+.dot.sea { background: #6d9086; }
+.dot.clay { background: #a08b78; }
+.dot.ink { background: #8d93a3; }
+
+.spaces button[aria-current="true"] .dot {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+#compact[aria-pressed="true"] { background: var(--strong); color: var(--fg); }
+
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--page); }
+
+.topbar {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.drag {
+  flex: 1;
+  height: 100%;
+  -webkit-app-region: drag;
+}
+
+.wins { display: flex; -webkit-app-region: no-drag; }
+.wins button { width: 46px; height: 40px; border-radius: 0; }
+#close:hover { background: #c75048; color: white; }
+
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--steel);
+  transform-origin: left;
+  animation: load 1s ease-in-out infinite;
+}
+
+@keyframes load {
+  0% { transform: scaleX(0.15); }
+  50% { transform: scaleX(0.7); }
+  100% { transform: scaleX(0.15); }
+}
+
+.slot { flex: 1; min-height: 0; position: relative; }
+
+.newtab {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  padding: 24px;
+}
+
+.newtab form { width: min(560px, 100%); }
+.newtab input { height: 48px; border-radius: 14px; font-size: 16px; }
+
+.clock { margin: 0 0 16px; text-align: center; color: var(--faint); }
+
+.recent {
+  width: min(560px, 100%);
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.recent button {
+  max-width: 180px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--wash);
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu {
+  position: fixed;
+  z-index: 5;
+  min-width: 180px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--page);
+  box-shadow: 0 16px 50px color-mix(in oklab, black 35%, transparent);
+}
+
+.menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 7px;
+}
+
+.menu button:hover { background: var(--wash); }
+.menu button.danger { color: var(--danger); }
+.menu .hint { padding: 6px 8px 2px; color: var(--faint); font-size: 11px; }
+
+.app.compact:not(.force) .side:not(:hover):not(:focus-within) .addr,
+.app.compact:not(.force) .side:not(:hover):not(:focus-within) .space-label,
+.app.compact:not(.force) .side:not(:hover):not(:focus-within) .tab-label,
+.app.compact:not(.force) .side:not(:hover):not(:focus-within) .tab .x,
+.app.compact:not(.force) .side:not(:hover):not(:focus-within) #compact,
+.app.compact:not(.force) .side:not(:hover):not(:focus-within) #theme,
+.app.compact:not(.force) .side:not(:hover):not(:focus-within) .downloads {
+  display: none;
+}
+
+.app.compact:not(.force) .side:not(:hover):not(:focus-within) .nav,
+.app.compact:not(.force) .side:not(:hover):not(:focus-within) .pinned,
+.app.compact:not(.force) .side:not(:hover):not(:focus-within) .foot {
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+.app.compact:not(.force) .side:not(:hover):not(:focus-within) .pinned { grid-template-columns: 1fr; }
+.app.compact:not(.force) .side:not(:hover):not(:focus-within) .add,
+.app.compact:not(.force) .side:not(:hover):not(:focus-within) .tab { justify-content: center; }
+.app.compact:not(.force) .side:not(:hover):not(:focus-within) .tab button.title { flex: 0; padding: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .side, .progress { transition: none; animation: none; }
+}

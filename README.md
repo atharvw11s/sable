@@ -1,25 +1,26 @@
 # Sable
 
-Vertical tabs and spaces for Chrome. This is Zen's layout as an extension, not a second browser engine.
+Download the Windows app. No Node.
 
-Chrome does not let an extension delete the top tab strip or draw its own window. Zen can, because Zen is Firefox. Sable does the part Chrome allows:
+**[Sable-win64.zip](https://github.com/atharvw11s/sable/releases/download/v0.2.0/Sable-win64.zip)**
 
-- a side panel with pinned tabs, spaces (Chrome tab groups), drag to reorder, and reopen
-- a new tab page with search and your top sites
-- Alt+S opens the sidebar
+1. Unzip it.
+2. Open the `Sable-win32-x64` folder.
+3. Run `Sable.exe`.
 
-## Install
+Windows may say it protected your PC because the app is not signed. Click **More info**, then **Run anyway**.
 
-1. Clone this repo, or download it as a ZIP and unzip it.
-2. Open `chrome://extensions`.
-3. Turn on **Developer mode**.
-4. Click **Load unpacked** and choose this folder (the one that contains `manifest.json`).
-5. Click the Sable toolbar icon. If you don't see it, open the puzzle-piece menu and pin Sable.
+Sable is its own Chromium window: vertical tabs, spaces, and a sidebar address bar. Compact mode (the Compact button, or Alt+\\) collapses the sidebar to icons. Hover it to open it again.
 
-The sidebar lists tabs in the current window. **Space** starts a tab group. Right-click a tab to pin, mute, move, or close it. **Compact** keeps favicons only. **Theme** cycles Dusk, Dawn, and Graphite, and the new tab page follows.
+Ctrl+T new tab. Ctrl+W close. Ctrl+L address. Ctrl+Tab next tab. Ctrl+Shift+T reopen.
 
-To use it in Incognito, open the extension's details and allow Incognito.
+The old Chrome side panel is in `extension/` if you still want that instead.
 
-## Remove
+## Build it yourself
 
-On `chrome://extensions`, click Remove. Your real tabs stay where Chrome put them.
+Only if you want to change the code. This needs Node.js.
+
+```
+npm install
+npm start
+```

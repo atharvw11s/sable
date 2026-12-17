@@ -1,0 +1,28 @@
+const { contextBridge, ipcRenderer } = require("electron");
+
+contextBridge.exposeInMainWorld("sable", {
+  bounds: (rect) => ipcRenderer.send("bounds", rect),
+  ready: () => ipcRenderer.send("shell-ready"),
+  newTab: () => ipcRenderer.invoke("new-tab"),
+  closeTab: (id) => ipcRenderer.invoke("close-tab", id),
+  activate: (id) => ipcRenderer.invoke("activate", id),
+  navigate: (id, raw) => ipcRenderer.invoke("navigate", id, raw),
+  back: (id) => ipcRenderer.invoke("back", id),
+  forward: (id) => ipcRenderer.invoke("forward", id),
+  reload: (id) => ipcRenderer.invoke("reload", id),
+  pin: (id) => ipcRenderer.invoke("pin", id),
+  move: (id, beforeId) => ipcRenderer.invoke("move", id, beforeId),
+  reopen: () => ipcRenderer.invoke("reopen"),
+  compact: (value) => ipcRenderer.invoke("compact", value),
+  theme: (value) => ipcRenderer.invoke("theme", value),
+  addSpace: () => ipcRenderer.invoke("add-space"),
+  setSpace: (id) => ipcRenderer.invoke("set-space", id),
+  renameSpace: (id, name) => ipcRenderer.invoke("rename-space", id, name),
+  deleteSpace: (id) => ipcRenderer.invoke("delete-space", id),
+  moveToSpace: (tabId, spaceId) => ipcRenderer.invoke("move-to-space", tabId, spaceId),
+  window: (action) => ipcRenderer.send("window", action),
+  openDownload: (file) => ipcRenderer.send("open-download", file),
+  onState: (cb) => ipcRenderer.on("state", (_event, state) => cb(state)),
+  onFocusAddress: (cb) => ipcRenderer.on("focus-address", () => cb()),
+  onFocusHero: (cb) => ipcRenderer.on("focus-hero", () => cb()),
+});
