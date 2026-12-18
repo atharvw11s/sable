@@ -1,9 +1,9 @@
 {
   "name": "sable",
   "productName": "Sable",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "A Chromium browser with vertical tabs and compact mode.",
+  "description": "A Chromium browser with vertical tabs, spaces, settings, bookmarks, split view, and compact mode.",
   "main": "main.js",
   "author": "atharv",
   "scripts": {

@@ -1,0 +1,25 @@
+name: Build Windows
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+jobs:
+  win:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install
+      - run: npm run pack:win
+      - name: Zip
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist/Sable-win32-x64 -DestinationPath Sable-win64.zip
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: Sable-win64.zip
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

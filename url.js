@@ -1,4 +1,10 @@
-function normalize(input) {
+const ENGINES = {
+  google: (q) => `https://www.google.com/search?q=${encodeURIComponent(q)}`,
+  duck: (q) => `https://duckduckgo.com/?q=${encodeURIComponent(q)}`,
+  bing: (q) => `https://www.bing.com/search?q=${encodeURIComponent(q)}`,
+};
+
+function normalize(input, engine = "google") {
   const value = String(input || "").trim();
   if (!value) return null;
   if (/^(javascript|data|file|chrome|edge|about):/i.test(value)) return null;
@@ -7,7 +13,8 @@ function normalize(input) {
   if (/^[a-z][a-z0-9+.-]*:\/\//i.test(value)) return null;
   if (/^(localhost|(\d{1,3}\.){3}\d{1,3})(:\d+)?([/?#].*)?$/i.test(value)) return `http://${value}`;
   if (/^[\w.-]+\.[a-z]{2,}([/:?#].*)?$/i.test(value)) return `https://${value}`;
-  return `https://www.google.com/search?q=${encodeURIComponent(value)}`;
+  const build = ENGINES[engine] || ENGINES.google;
+  return build(value);
 }
 
 function isWeb(url) {
@@ -18,4 +25,4 @@ function isExternalProtocol(url) {
   return typeof url === "string" && /^(mailto|magnet):/i.test(url);
 }
 
-module.exports = { normalize, isWeb, isExternalProtocol };
+module.exports = { normalize, isWeb, isExternalProtocol, ENGINES };
