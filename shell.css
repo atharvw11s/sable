@@ -103,7 +103,19 @@ button:focus-visible, input:focus-visible {
 
 .nav button:disabled { opacity: 0.35; }
 
-.addr { padding-top: 8px; }
+.addr { padding-top: 8px; display: flex; gap: 4px; align-items: center; }
+.addr input { flex: 1; }
+#star {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+#star[aria-pressed="true"] {
+  color: var(--fg);
+  background: var(--strong);
+}
 
 .addr input, .newtab input {
   width: 100%;
@@ -116,6 +128,36 @@ button:focus-visible, input:focus-visible {
 }
 
 .addr input:focus, .newtab input:focus { box-shadow: 0 0 0 2px color-mix(in oklab, var(--steel) 65%, transparent); }
+
+.cmd { padding: 8px 8px 0; }
+.cmd input {
+  width: 100%;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--wash);
+  padding: 0 12px;
+  outline: none;
+  color: var(--fg);
+}
+#cmd-list { max-height: 220px; overflow: auto; margin-top: 6px; }
+#cmd-list button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#cmd-list button:hover,
+#cmd-list button[aria-current="true"] {
+  background: var(--wash);
+  color: var(--fg);
+}
 
 .space-label {
   padding-top: 12px;
@@ -170,6 +212,11 @@ button:focus-visible, input:focus-visible {
   height: 34px;
   border-radius: 8px;
   gap: 2px;
+}
+
+.tab.split {
+  outline: 1px solid color-mix(in srgb, var(--fg) 25%, transparent);
+  border-radius: 10px;
 }
 
 .tab button.title {
@@ -281,6 +328,37 @@ button:focus-visible, input:focus-visible {
   -webkit-app-region: drag;
 }
 
+.find {
+  display: flex;
+  -webkit-app-region: no-drag;
+  align-items: center;
+}
+.find input {
+  width: 180px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--wash);
+  padding: 0 8px;
+  outline: none;
+  color: var(--fg);
+}
+.glance-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  -webkit-app-region: no-drag;
+  color: var(--muted);
+  font-size: 12px;
+}
+.glance-bar button {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: var(--wash);
+  color: var(--fg);
+}
+
 .wins { display: flex; -webkit-app-region: no-drag; }
 .wins button { width: 46px; height: 40px; border-radius: 0; }
 #close:hover { background: #c75048; color: white; }
@@ -338,6 +416,64 @@ button:focus-visible, input:focus-visible {
   white-space: nowrap;
 }
 
+.panel {
+  height: 100%;
+  overflow: auto;
+  padding: 28px 32px 40px;
+}
+.panel h2 {
+  margin: 0 0 16px;
+  font-size: 22px;
+  font-weight: 560;
+}
+.panel h3 {
+  margin: 18px 0 8px;
+  font-size: 13px;
+  color: var(--faint);
+  font-weight: 500;
+}
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.choice button,
+.row-btn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--wash);
+  color: var(--fg);
+}
+.choice button[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--page);
+}
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+}
+.list-row button.link {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg);
+  background: transparent;
+}
+.list-row button.quiet {
+  color: var(--faint);
+}
+
+.app.right { flex-direction: row-reverse; }
+.app.right .side {
+  border-right: 0;
+  border-left: 1px solid var(--line);
+}
+
 .menu {
   position: fixed;
   z-index: 5;
@@ -367,7 +503,7 @@ button:focus-visible, input:focus-visible {
 .app.compact:not(.force) .side:not(:hover):not(:focus-within) .tab-label,
 .app.compact:not(.force) .side:not(:hover):not(:focus-within) .tab .x,
 .app.compact:not(.force) .side:not(:hover):not(:focus-within) #compact,
-.app.compact:not(.force) .side:not(:hover):not(:focus-within) #theme,
+.app.compact:not(.force) .side:not(:hover):not(:focus-within) #settings,
 .app.compact:not(.force) .side:not(:hover):not(:focus-within) .downloads {
   display: none;
 }
