@@ -15,6 +15,11 @@
         </div>
         <form id="addr-form" class="addr">
           <input id="addr" type="text" placeholder="Search or type a site" spellcheck="false" autocomplete="off" aria-label="Address" />
+          <button id="star" type="button" aria-label="Bookmark" title="Bookmark">☆</button>
+        </form>
+        <form id="cmd-form" class="cmd" hidden>
+          <input id="cmd" type="text" placeholder="Tabs, bookmarks, settings…" spellcheck="false" autocomplete="off" aria-label="Command" />
+          <div id="cmd-list"></div>
         </form>
         <div id="space-label" class="space-label"></div>
         <div id="pinned" class="pinned"></div>
@@ -25,12 +30,20 @@
           <div id="spaces" class="spaces"></div>
           <button id="add-space" type="button" aria-label="New space">+</button>
           <button id="compact" type="button" aria-label="Compact mode" title="Compact mode">Compact</button>
-          <button id="theme" type="button" aria-label="Theme" title="Theme">Theme</button>
+          <button id="settings" type="button" aria-label="Settings" title="Settings">Settings</button>
         </div>
       </aside>
       <section class="main">
         <header class="topbar">
           <div class="drag" id="drag"></div>
+          <form id="find-form" class="find" hidden>
+            <input id="find" type="text" placeholder="Find in page" spellcheck="false" aria-label="Find in page" />
+          </form>
+          <div id="glance-bar" class="glance-bar" hidden>
+            <span>Preview</span>
+            <button id="glance-keep" type="button">Open as tab</button>
+            <button id="glance-close" type="button">Close</button>
+          </div>
           <div id="progress" class="progress" hidden></div>
           <div class="wins">
             <button id="min" type="button" aria-label="Minimize"></button>
@@ -46,6 +59,7 @@
             </form>
             <div id="recent" class="recent"></div>
           </div>
+          <div id="panel" class="panel" hidden></div>
         </div>
       </section>
     </div>
