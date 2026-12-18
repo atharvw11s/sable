@@ -1,26 +1,57 @@
 # Sable
 
-Download the Windows app. No Node.
+A Chromium browser in its own window: vertical tabs, spaces, compact mode, settings, bookmarks, history, split view, and glance previews.
 
-**[Sable-win64.zip](https://github.com/atharvw11s/sable/releases/download/v0.2.0/Sable-win64.zip)**
+**Download (Windows, no Node):** [Sable-win64.zip](https://github.com/atharvw11s/sable/releases/download/v0.3.0/Sable-win64.zip)
 
-1. Unzip it.
-2. Open the `Sable-win32-x64` folder.
+If v0.3.0 is not up yet, use the [latest release](https://github.com/atharvw11s/sable/releases) or run the **Build Windows** workflow under Actions.
+
+1. Unzip.
+2. Open `Sable-win32-x64`.
 3. Run `Sable.exe`.
 
-Windows may say it protected your PC because the app is not signed. Click **More info**, then **Run anyway**.
+Windows may block unsigned apps: **More info → Run anyway**.
 
-Sable is its own Chromium window: vertical tabs, spaces, and a sidebar address bar. Compact mode (the Compact button, or Alt+\\) collapses the sidebar to icons. Hover it to open it again.
+## Features
 
-Ctrl+T new tab. Ctrl+W close. Ctrl+L address. Ctrl+Tab next tab. Ctrl+Shift+T reopen.
+- Vertical tabs and pin essentials
+- Spaces (workspaces) with rename / delete
+- Compact mode (Alt+\\) — icon rail, hover to expand
+- Settings: theme, search engine, sidebar side, session restore
+- Bookmarks (Ctrl+D) and history (Ctrl+H)
+- Split view — right-click a tab → Split beside
+- Glance preview — right-click a tab → Preview
+- Find in page (Ctrl+F), command palette (Ctrl+K)
+- Mute, duplicate, close others, drag reorder
 
-The old Chrome side panel is in `extension/` if you still want that instead.
+## Shortcuts
 
-## Build it yourself
+| Key | Action |
+|-----|--------|
+| Ctrl+T | New tab |
+| Ctrl+W | Close tab |
+| Ctrl+L | Address bar |
+| Ctrl+K | Commands |
+| Ctrl+F | Find |
+| Ctrl+D | Bookmark |
+| Ctrl+H | History |
+| Ctrl+Tab | Next tab |
+| Ctrl+Shift+T | Reopen closed |
+| Alt+\\ | Compact |
 
-Only if you want to change the code. This needs Node.js.
+## Build from source
+
+Needs [Node.js](https://nodejs.org):
 
 ```
 npm install
 npm start
 ```
+
+Windows package:
+
+```
+npm run pack:win
+```
+
+The old Chrome side-panel experiment lives in `extension/`.
