@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="dusk">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sable</title>
+    <link rel="stylesheet" href="shell.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <aside class="side" id="side">
+        <div class="nav">
+          <button id="back" type="button" aria-label="Back"></button>
+          <button id="forward" type="button" aria-label="Forward"></button>
+          <button id="reload" type="button" aria-label="Reload"></button>
+        </div>
+        <form id="addr-form" class="addr">
+          <input id="addr" type="text" placeholder="Search or type a site" spellcheck="false" autocomplete="off" aria-label="Address" />
+          <button id="star" type="button" aria-label="Bookmark" title="Bookmark">☆</button>
+        </form>
+        <form id="cmd-form" class="cmd" hidden>
+          <input id="cmd" type="text" placeholder="Tabs, bookmarks, settings" spellcheck="false" autocomplete="off" aria-label="Command" />
+          <div id="cmd-list"></div>
+        </form>
+        <div id="space-label" class="space-label"></div>
+        <div id="pinned" class="pinned"></div>
+        <button id="add-tab" class="add" type="button"><span class="plus">+</span><span class="tab-label">New tab</span></button>
+        <div id="tabs" class="tabs"></div>
+        <div id="downloads" class="downloads"></div>
+        <div class="foot">
+          <div id="spaces" class="spaces"></div>
+          <button id="add-space" type="button" aria-label="New space">+</button>
+          <button id="compact" type="button" aria-label="Compact mode" title="Compact">▢</button>
+          <button id="settings" type="button" aria-label="Settings" title="Settings">⚙</button>
+        </div>
+      </aside>
+      <section class="main">
+        <header class="topbar">
+          <div class="drag" id="drag"></div>
+          <form id="find-form" class="find" hidden>
+            <input id="find" type="text" placeholder="Find" spellcheck="false" aria-label="Find in page" />
+          </form>
+          <div id="glance-bar" class="glance-bar" hidden>
+            <span>Preview</span>
+            <button id="glance-keep" type="button">Open</button>
+            <button id="glance-close" type="button">Close</button>
+          </div>
+          <div id="progress" class="progress" hidden></div>
+          <div class="wins">
+            <button id="min" type="button" aria-label="Minimize"></button>
+            <button id="max" type="button" aria-label="Maximize"></button>
+            <button id="close" type="button" aria-label="Close"></button>
+          </div>
+        </header>
+        <div id="slot" class="slot">
+          <div id="newtab" class="newtab">
+            <p id="clock" class="clock"></p>
+            <form id="hero-form">
+              <input id="hero" type="text" placeholder="Search or type a site" spellcheck="false" autocomplete="off" aria-label="Search or address" />
+            </form>
+            <div id="recent" class="recent"></div>
+          </div>
+          <div id="panel" class="panel" hidden></div>
+        </div>
+      </section>
+    </div>
+    <div id="menu" class="menu" hidden></div>
+    <script src="shell.js"></script>
+  </body>
+</html>

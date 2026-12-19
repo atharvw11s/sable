@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sable</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <input id="filter" type="search" placeholder="Search tabs" autocomplete="off" aria-label="Search tabs" />
+      </header>
+      <div id="pinned" class="pinned" hidden></div>
+      <div id="list" class="list"></div>
+      <form id="space-form" class="space-form" hidden>
+        <input id="space-name" maxlength="40" placeholder="Space name" aria-label="Space name" />
+      </form>
+      <footer class="foot">
+        <button id="new-tab" type="button">New tab</button>
+        <button id="new-space" type="button">Space</button>
+        <button id="reopen" type="button" title="Reopen closed tab">Reopen</button>
+        <button id="compact" type="button" title="Compact mode" aria-pressed="false">Compact</button>
+        <button id="theme" type="button" title="Theme">Theme</button>
+      </footer>
+    </div>
+    <div id="menu" class="menu" hidden></div>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
