@@ -46,11 +46,23 @@
 html, body {
   margin: 0;
   height: 100%;
-  background: #0e1116;
+  background: #101114;
   color: var(--fg);
   font: 13px/1.4 var(--font);
   overflow: hidden;
   user-select: none;
+}
+
+.wash {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(520px 420px at 8% 18%, rgba(90, 70, 140, 0.55), transparent 70%),
+    radial-gradient(480px 380px at 18% 78%, rgba(40, 90, 110, 0.45), transparent 72%),
+    radial-gradient(420px 320px at 30% 46%, rgba(160, 70, 60, 0.28), transparent 70%);
+  filter: blur(8px);
 }
 
 button, input { font: inherit; color: inherit; }
@@ -62,26 +74,24 @@ button:focus-visible, input:focus-visible {
   outline-offset: 2px;
 }
 
-.app { display: flex; height: 100%; }
+.app { display: flex; height: 100%; position: relative; z-index: 1; }
 
 .side {
-  width: 252px;
+  width: 248px;
   flex: none;
   display: flex;
   flex-direction: column;
-  background:
-    linear-gradient(180deg, rgba(28, 34, 48, 0.42), rgba(10, 12, 18, 0.78) 42%, rgba(8, 10, 14, 0.88));
-  backdrop-filter: blur(28px) saturate(1.35);
-  -webkit-backdrop-filter: blur(28px) saturate(1.35);
+  background: rgba(16, 18, 24, 0.28);
+  backdrop-filter: blur(28px) saturate(1.4);
+  -webkit-backdrop-filter: blur(28px) saturate(1.4);
   border-right: 1px solid rgba(255, 255, 255, 0.08);
   min-width: 0;
-  transition: width 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.app.compact:not(.force) .side { width: 68px; }
-.app.compact .side:hover,
-.app.compact .side:focus-within,
-.app.compact.force .side { width: 248px; }
+.app.compact .side {
+  background: rgba(12, 13, 16, 0.92);
+  backdrop-filter: none;
+}
 
 .nav, .addr, .space-label, .pinned, .add, .foot { padding-left: 8px; padding-right: 8px; }
 
@@ -281,7 +291,7 @@ button:focus-visible, input:focus-visible {
 
 #compact[aria-pressed="true"] { background: var(--strong); color: var(--fg); }
 
-.main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--page); }
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #101114; position: relative; }
 
 .topbar {
   height: 40px;
@@ -380,27 +390,86 @@ button:focus-visible, input:focus-visible {
 .menu button.danger { color: var(--danger); }
 .menu .hint { padding: 6px 8px 2px; color: var(--faint); font-size: 11px; }
 
-.app.compact:not(.force) .side:not(:hover):not(:focus-within) .addr,
-.app.compact:not(.force) .side:not(:hover):not(:focus-within) .space-label,
-.app.compact:not(.force) .side:not(:hover):not(:focus-within) .tab-label,
-.app.compact:not(.force) .side:not(:hover):not(:focus-within) .tab .x,
-.app.compact:not(.force) .side:not(:hover):not(:focus-within) #star,
-.app.compact:not(.force) .side:not(:hover):not(:focus-within) .downloads {
-  display: none;
+.cmd {
+  position: fixed;
+  z-index: 6;
+  left: 50%;
+  top: 18%;
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 48px));
+  padding: 8px;
+  border-radius: 14px;
+  background: rgba(22, 22, 26, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
-
-.cmd { padding: 8px 8px 0; }
-.cmd input { width: 100%; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--wash); padding: 0 12px; outline: none; }
-#cmd-list { max-height: 220px; overflow: auto; margin-top: 6px; }
-#cmd-list button { display: block; width: 100%; text-align: left; height: 32px; padding: 0 8px; border-radius: 8px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#cmd-list button:hover, #cmd-list button[aria-current="true"] { background: var(--wash); color: var(--fg); }
+.cmd input {
+  width: 100%;
+  height: 36px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent;
+  padding: 0 8px 8px;
+  outline: none;
+  color: var(--fg);
+}
+#cmd-list { max-height: 320px; overflow: auto; margin-top: 6px; }
+#cmd-list button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#cmd-list button[aria-current="true"] { background: #5c4d78; }
 
 .find { display: flex; -webkit-app-region: no-drag; }
 .find input { width: 180px; height: 28px; border-radius: 8px; border: 1px solid var(--line); background: var(--wash); padding: 0 8px; outline: none; }
 .glance-bar { display: flex; align-items: center; gap: 6px; -webkit-app-region: no-drag; color: var(--muted); font-size: 12px; }
 .glance-bar button { height: 26px; padding: 0 8px; border-radius: 8px; background: var(--wash); }
 
-.panel { height: 100%; overflow: auto; padding: 28px 32px 40px; }
+.media {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 8px 8px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.media button {
+  width: 28px;
+  height: 26px;
+  border-radius: 8px;
+  color: var(--fg);
+}
+.media button:hover { background: rgba(255, 255, 255, 0.1); }
+.media .who {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 0 4px;
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  height: auto;
+  overflow: auto;
+  padding: 28px 32px 40px;
+  background: #14161c;
+}
 .panel h2 { margin: 0 0 16px; font-size: 22px; font-weight: 560; }
 .panel h3 { margin: 18px 0 8px; font-size: 13px; color: var(--faint); font-weight: 500; }
 .choice { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -411,24 +480,7 @@ button:focus-visible, input:focus-visible {
 .list-row button.quiet { color: var(--faint); }
 
 .app.right { flex-direction: row-reverse; }
-.app.right .side { border-right: 0; border-left: 1px solid var(--line); }
-
-.app.compact:not(.force) .side:not(:hover):not(:focus-within) .downloads {
-  display: none;
-}
-
-.app.compact:not(.force) .side:not(:hover):not(:focus-within) .nav,
-.app.compact:not(.force) .side:not(:hover):not(:focus-within) .pinned,
-.app.compact:not(.force) .side:not(:hover):not(:focus-within) .foot {
-  padding-left: 6px;
-  padding-right: 6px;
-}
-
-.app.compact:not(.force) .side:not(:hover):not(:focus-within) .pinned { grid-template-columns: 1fr; }
-.app.compact:not(.force) .side:not(:hover):not(:focus-within) .pin { aspect-ratio: 1; border-radius: 12px; }
-.app.compact:not(.force) .side:not(:hover):not(:focus-within) .add,
-.app.compact:not(.force) .side:not(:hover):not(:focus-within) .tab { justify-content: center; }
-.app.compact:not(.force) .side:not(:hover):not(:focus-within) .tab button.title { flex: 0; padding: 0; }
+.app.right .side { border-right: 0; border-left: 1px solid rgba(255, 255, 255, 0.08); }
 
 @media (prefers-reduced-motion: reduce) {
   .side, .progress { transition: none; animation: none; }

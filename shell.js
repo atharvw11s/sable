@@ -8,6 +8,7 @@ const spaceLabel = document.querySelector("#space-label");
 const newtab = document.querySelector("#newtab");
 const recentEl = document.querySelector("#recent");
 const downloadsEl = document.querySelector("#downloads");
+const mediaEl = document.querySelector("#media");
 const progress = document.querySelector("#progress");
 const menuEl = document.querySelector("#menu");
 const compactBtn = document.querySelector("#compact");
@@ -108,6 +109,21 @@ function go(raw) {
   addr.blur();
 }
 
+function renderMedia() {
+  const playing = state.tabs.find((tab) => tab.audible) || null;
+  mediaEl.hidden = !playing;
+  mediaEl.replaceChildren();
+  if (!playing) return;
+  const label = document.createElement("span");
+  label.className = "who";
+  label.textContent = playing.title || "Audio";
+  const mute = document.createElement("button");
+  mute.type = "button";
+  mute.textContent = playing.muted ? "🔇" : "🔊";
+  mute.addEventListener("click", () => window.sable.mute(playing.id));
+  mediaEl.append(label, mute);
+}
+
 function hostLabel(url) {
   try {
     return new URL(url).hostname.replace(/^www\./, "");
@@ -199,6 +215,7 @@ function render() {
   pinnedEl.hidden = pinned.length === 0;
   pinnedEl.replaceChildren(...pinned.map((tab) => pinButton(tab)));
   tabsEl.replaceChildren(...open.map((tab) => row(tab)));
+  renderMedia();
 
   spacesEl.replaceChildren(
     ...state.spaces.map((item) => {
